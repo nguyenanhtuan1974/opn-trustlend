@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>OPN TrustLend</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#0f172a;
+color:white;
+margin:0;
+padding:0;
+}
+
+header{
+padding:30px;
+text-align:center;
+background:#111827;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+button{
+background:#7c3aed;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+.stat{
+background:#334155;
+padding:20px;
+border-radius:10px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>OPN TrustLend</h1>
+<p>Borrow and lend using decentralized identity on OPN Chain</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Wallet</h2>
+<button onclick="connectWallet()">Connect MetaMask</button>
+<p id="wallet">Not connected</p>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h3>Total Liquidity</h3>
+<p>$1,250,000</p>
+</div>
+
+<div class="stat">
+<h3>Borrowers</h3>
+<p>1,284</p>
+</div>
+
+<div class="stat">
+<h3>Identity Score Avg</h3>
+<p>87</p>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Trust Score</h2>
+<p>Based on OPN Identity reputation and on-chain activity.</p>
+</div>
+
+<div class="card">
+<h2>Lending Pools</h2>
+<p>Stable Pool APY: 8.5%</p>
+<p>Growth Pool APY: 12.2%</p>
+</div>
+
+</div>
+
+<script>
+async function connectWallet(){
+
+if(window.ethereum){
+
+try{
+const accounts = await ethereum.request({
+method:'eth_requestAccounts'
+});
+
+document.getElementById('wallet').innerHTML =
+"Connected: " + accounts[0];
+
+}catch(err){
+alert("Connection rejected");
+}
+
+}else{
+alert("MetaMask not installed");
+}
+
+}
+</script>
+
+</body>
+</html>
